@@ -36,7 +36,7 @@ After having uploaded the firmware into the Arduino, if we open a serial monitor
 
 Obviously, the main entrance uses other pins for the serial communication because the Arduino can make 'Software Serial'. To determine the correct pin, I used a brute force method which consists of testing every pin until seeing something in the serial monitor. Since we only have a dozen of pins, it was the quickest method. I used a converter UART to Serial communication to find the right pins.
 
-The main entrance uses the pins 10 and 11 on the Arduino board, but as we took out the microcontroller, they are located on it as the pins 17 and 16. This time, the serial monitor (baud rate = 9600) shows a password prompt where we can make attempts.
+The main entrance uses the pins 10 and 11 on the Arduino board, but as we took out the microcontroller, they are located on it as the pins 17 and 16. This time, the serial monitor (baud rate = 9600) shows a password prompt where we can make attempts. To find the baud rate, I tested the standards values until the message was readable.
 
 ***
 
