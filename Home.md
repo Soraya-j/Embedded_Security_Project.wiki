@@ -25,6 +25,8 @@ Moreover, we can open the solder jumper that links the STM32F0 to the input stag
 | 17 (microcontroler)| RX | 10 | TX|  
 | 16 (microcontroler)| TX | 12| TX|  
 
+`add schematic of the connections later`
+
 >[!WARNING]
 > On the chipwhisperer nano, the pin 1 (+5V to target) isn't connected. Instead, we will use VREF to specify the reference voltage.
 
@@ -49,6 +51,11 @@ I choose to make an attack by power analysis because I didn't see any delay by t
 
 To make a power analysis attack, we need a trigger signal to capture the trace at the right moment. In this case, I use the pin 13 on the Arduino (19 on the microcontroller) because we know ([hint](https://github.com/parastuffs/Embedded-Security/wiki/Hints)) that this pin is pulled high for the time of the password verification. The chipwhisperer Nano has the pin 16 specially for the input trigger signal. When we connect it to the pin 13 of the Arduino, it will automatically trigger the signal.
 As well as this pin, I added a connection between pin 5  of the cwnano and pin 1 of the Arduino microcontroller. This will allow me to make a reset software on the Arduino if needed.
+
+## Implementation of the attack
+
+First, we set the baud rate to 9600 (to match the Arduino password prompt fund previously) and the adc sample to 50000 (Explication to come). Then I had define a function wich capture a trace when we send a password tentative to the arduino.
+
 
 # Next steps
 
