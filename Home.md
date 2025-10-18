@@ -2,6 +2,7 @@
 ## Software
 ### 1.  Arduino UNO
 The first step is to upload the [firmware](https://github.com/parastuffs/Embedded-Security/blob/main/Project/secure_sketch_v20251001.0.elf) into the Arduino UNO, which can be done with avrdude.
+> [!NOTE]
 > Note that the name of the firmware and the port COM number have to be adjusted. The firmware file also has to be in the same folder as avrdude.
 ```
 avrdude.exe -v -patmega328p -carduino -P COM6 -b115200 -Uflash:w:firmware.elf
@@ -24,6 +25,9 @@ Moreover, we can open the solder jumper that links the STM32F0 to the input stag
 | 17 (microcontroler)| RX | 10 | TX|  
 | 16 (microcontroler)| TX | 12| TX|  
 
+>[!WARNING]
+> On the chipwhisperer nano, the pin 1 (+5V to target) isn't connected. Instead, we will use VREF to specify the reference voltage.
+
 In addition to these connections, I added a shunt resistance to the VCC line of the Arduino. This resistance will allow me to take a referential measure of the current image with the Measure center pin on the chipwhisperer.
 
 ***
@@ -42,6 +46,9 @@ The main entrance uses the pins 10 and 11 on the Arduino board, but as we took o
 # Attack
 
 I choose to make an attack by power analysis because I didn't see any delay by trying random passwords in the terminal, so I expect to see things in power consumption. Also, between the fault injection and the power analysis attack, it's the one that I understand the most. I prefer implementing an attack where I understand what I am doing before testing something more difficult.
+
+To make a power analysis attack, we need a trigger signal to capture the trace at the right moment. In this case, I use the pin 13 on the Arduino (19 on the microcontroller) because we know ([hint](https://github.com/parastuffs/Embedded-Security/wiki/Hints)) that this pin is pulled high for the time of the password verification. The chipwhisperer Nano has the pin 16 specially for the input trigger signal. When we connect it to the pin 13 of the Arduino, it will automatically trigger the signal.
+As well as this pin, I added a connection between pin 5  of the cwnano and pin 1 of the Arduino microcontroller. This will allow me to make a reset software on the Arduino if needed.
 
 # Next steps
 
