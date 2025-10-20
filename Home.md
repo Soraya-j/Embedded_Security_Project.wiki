@@ -56,9 +56,20 @@ As well as this pin, I added a connection between pin 5  of the cwnano and pin 1
 
 First, we set the baud rate to 9600 (to match the Arduino password prompt fund previously) and the adc sample to 50000 (Explication to come). Then I had define a function wich capture a trace when we send a password tentative to the arduino.
 
+To automate the attack we send every possible characters (ascii from range 33 to 126) and plot the trace. We compare them with a wrong input (any characters outside of the range will automatically be wrong). Every trace will follow the wrong reference  except one. It correspond to the right character. We continue until having all characters from the password. 
+
+Except we have a lot of noise and the measure isn't accurate. The first character is f however it isn't the one that we measure. The response seems to be random. To precise the measure, we have reduce the windows from 100 to 500 first samples. With this we can see a trace that doesn't follow the others. But when we calculate the character that differs the most isn't always the f. 
+`en cours de calibrage pour réaliser une mesure plus précise`
+
+# Errors resolution 
+
+During the implementing of the attack. I have encountered some problems. The firmware contained some line that delayed the analysis of the password. The commune part of the password verification was to long and the cwnano can't sample over 50000. Then there was a delay between to letter verification. The windows slide highly and it was difficult to find it after the first one. 
+To resolve everything, we uploaded a new version of the firmware `ajouter le lien ` without delay. 
+
+It resolve the windows problem but it still difficult to have f as a response for the first character 
+
 
 # Next steps
 
-The next step is to implement the attack. Firstly, I will try to capture a "clean" power trace of the password response. 
-Then, I will make a comparison between an incorrect character and every possible character. They're supposed to all react the same way except one, the correct one. Finally, I will repeat the process until finding the correct password.
+
 
