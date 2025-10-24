@@ -1,6 +1,4 @@
-# Next steps
+Welcome in the wiki for my embedded security project. The project objective is to attack an Arduino with an unknown firmware and recover the hash and salt.
 
-The next steps is to tune the recognition of the character to avoid the noise and find f every time we run the code. Then I will be cable to find the complete password.
-
-I already tried to adjust the windows parameters and the delay of the password but that doesn't affect significantly the result.
+This wiki contains a description of the project from the set-up to the possible countermeasures. For more context about the project and the complete list of material, look at the read me.
 
